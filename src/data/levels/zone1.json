@@ -1,0 +1,18 @@
+{
+  "id": "zone1",
+  "name": "Порог Жер Асты",
+  "nameKz": "Табалдырық",
+  "width": 640,
+  "height": 480,
+  "palette": ["#1a1a2e", "#3a3a4a", "#c9a84c"],
+  "groundY": 240,
+  "spawnX": 100,
+  "spawnY": 240,
+  "objects": [
+    { "type": "fire", "x": 100, "y": 240, "id": "fire_start" },
+    { "type": "item", "x": 180, "y": 240, "data": { "itemId": "tumar" } },
+    { "type": "chest", "x": 320, "y": 240, "id": "chest_1", "data": { "itemId": "ancestor_bone" } },
+    { "type": "anchor", "x": 400, "y": 240 },
+    { "type": "gate", "x": 560, "y": 240, "id": "gate_zone2" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "aldar-kose",
+  "version": "1.0.0",
+  "description": "Алдар Көсе и Голос Жер Асты — психологический фольклорный хоррор-платформер",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "howler": "^2.2.4",
+    "phaser": "^3.87.0"
+  },
+  "devDependencies": {
+    "@types/howler": "^2.2.12",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

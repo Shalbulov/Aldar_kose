@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алдар Косе</title>
+  <link rel="icon" href="./assets/daemon/icon.png" />
+  <script type="module" crossorigin src="./assets/index-CbmjB08f.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-K725wqXW.css">
+</head>
+<body>
+  <div id="app">
+    <div id="game-container"></div>
+    <div id="daemon-hud" class="hidden">
+      <div id="daemon-top">
+        <span id="daemon-score">00000</span>
+        <span id="daemon-key" title="Key">🔑</span>
+        <div id="daemon-health" title="Здоровье">
+          <div id="daemon-health-track">
+            <div id="daemon-health-fill"></div>
+          </div>
+          <span id="daemon-health-text">10/10</span>
+        </div>
+      </div>
+      <div id="daemon-hint">WASD move | J attack | K pick</div>
+    </div>
+    <div id="daemon-interact" class="hidden">Нажмите E</div>
+    <div id="daemon-sign-panel" class="daemon-modal hidden" role="dialog" aria-modal="true">
+      <div class="daemon-modal-frame">
+        <div class="daemon-modal-plank">
+          <h2 id="daemon-sign-title">Указатель</h2>
+          <div id="daemon-sign-body"></div>
+          <p id="daemon-sign-hint" class="daemon-modal-foot"></p>
+          <button type="button" id="daemon-sign-close" class="daemon-modal-btn">Закрыть (E)</button>
+        </div>
+      </div>
+    </div>
+    <div id="daemon-death-panel" class="daemon-modal hidden" role="dialog" aria-modal="true">
+      <div class="daemon-modal-frame">
+        <div class="daemon-modal-plank">
+          <h2 class="daemon-death-title">Погибли</h2>
+          <p class="daemon-victory-text">
+            Враги одолели Алдара Көсе.<br />
+            Попробуйте снова — враги и вы вернётесь на исходные позиции.
+          </p>
+          <button type="button" id="daemon-retry-btn" class="daemon-modal-btn daemon-modal-btn-gold">Повторить</button>
+        </div>
+      </div>
+    </div>
+    <div id="daemon-victory-panel" class="daemon-modal hidden" role="dialog" aria-modal="true">
+      <div class="daemon-modal-frame daemon-victory-frame">
+        <div class="daemon-modal-plank">
+          <h2 class="daemon-victory-title">Победа!</h2>
+          <p class="daemon-victory-text">
+            Алдар Көсе зачистил кладбище — все враги повержены.<br />
+            Дорога на следующий акт открыта.
+          </p>
+          <button type="button" id="daemon-victory-btn" class="daemon-modal-btn daemon-modal-btn-gold">Продолжить</button>
+        </div>
+      </div>
+    </div>
+    <div id="dom-hud" class="hidden"></div>
+    <div id="parasite-hud" class="hidden"></div>
+  </div>
+</body>
+</html>

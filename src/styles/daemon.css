@@ -1,0 +1,246 @@
+#daemon-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 12px;
+  pointer-events: none;
+  z-index: 100;
+  font-family: monospace;
+  color: #c9a84c;
+  text-shadow: 0 1px 2px #000;
+}
+
+#daemon-hud.hidden {
+  display: none;
+}
+
+#daemon-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+#daemon-health {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 100px;
+}
+
+#daemon-health-track {
+  width: 72px;
+  height: 8px;
+  background: #1a1410;
+  border: 1px solid #5a4a32;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#daemon-health-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #6ecf4a 0%, #3d8a28 100%);
+  transition: width 0.2s ease;
+}
+
+#daemon-health-fill.daemon-health-low {
+  background: linear-gradient(180deg, #e85a4a 0%, #9a2820 100%);
+}
+
+#daemon-health-text {
+  font-size: 10px;
+  color: #a89878;
+  min-width: 28px;
+}
+
+#daemon-key {
+  font-size: 16px;
+  opacity: 0.2;
+}
+
+#daemon-hint {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #888;
+}
+
+#daemon-interact {
+  position: fixed;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  z-index: 110;
+  padding: 6px 14px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #f5e6b8;
+  background: rgba(12, 10, 8, 0.88);
+  border: 2px solid #8a7344;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  animation: daemon-pulse 1.2s ease-in-out infinite;
+}
+
+#daemon-interact.hidden {
+  display: none;
+}
+
+@keyframes daemon-pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.daemon-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 6, 10, 0.72);
+  pointer-events: auto;
+}
+
+.daemon-modal.hidden {
+  display: none;
+}
+
+.daemon-modal-frame {
+  max-width: min(92vw, 340px);
+  padding: 12px;
+  background: linear-gradient(180deg, #3d3428 0%, #2a2218 100%);
+  border: 3px solid #6b5a3a;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px #1a140c,
+    0 12px 32px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 220, 160, 0.15);
+}
+
+.daemon-victory-frame {
+  border-color: #9a7c3c;
+  box-shadow:
+    0 0 0 2px #2a2010,
+    0 0 24px rgba(201, 168, 76, 0.35),
+    0 12px 32px rgba(0, 0, 0, 0.75);
+}
+
+.daemon-modal-plank {
+  padding: 16px 18px;
+  text-align: center;
+  background: repeating-linear-gradient(
+    90deg,
+    #4a4034 0,
+    #4a4034 4px,
+    #443a2e 4px,
+    #443a2e 8px
+  );
+  border: 2px solid #2a2218;
+  border-radius: 2px;
+}
+
+.daemon-modal-plank h2 {
+  margin: 0 0 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: bold;
+  color: #e8d4a8;
+  text-shadow: 0 2px 0 #1a1008;
+}
+
+.daemon-sign-direction {
+  margin: 0 0 14px;
+  font-family: monospace;
+  font-size: 13px;
+  color: #c9b080;
+}
+
+.daemon-sign-stat {
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.daemon-sign-stat-label {
+  width: 100%;
+  font-size: 11px;
+  color: #9a8a6a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.daemon-sign-stat-value {
+  font-family: monospace;
+  font-size: 36px;
+  font-weight: bold;
+  color: #f0c060;
+  text-shadow: 0 2px 4px #000;
+  line-height: 1;
+}
+
+.daemon-sign-stat-of {
+  font-size: 14px;
+  color: #a89878;
+}
+
+.daemon-modal-foot {
+  margin: 0 0 14px;
+  font-size: 11px;
+  color: #8a7a62;
+  line-height: 1.4;
+}
+
+.daemon-victory-title {
+  font-size: 24px !important;
+  color: #ffd878 !important;
+}
+
+.daemon-death-title {
+  font-size: 22px !important;
+  color: #e87868 !important;
+}
+
+.daemon-victory-text {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #d4c4a0;
+}
+
+.daemon-modal-btn {
+  cursor: pointer;
+  padding: 8px 20px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #e8dcc0;
+  background: #3a3228;
+  border: 2px solid #6b5a3a;
+  border-radius: 3px;
+}
+
+.daemon-modal-btn:hover {
+  background: #4a4034;
+  color: #fff8e8;
+}
+
+.daemon-modal-btn-gold {
+  border-color: #c9a84c;
+  color: #fff0c0;
+  background: #4a3c20;
+}
+
+.daemon-modal-btn-gold:hover {
+  background: #5c4a28;
+}
+
+#game-container canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

@@ -1,0 +1,23 @@
+{
+  "id": "zone3",
+  "name": "Сердце узоров",
+  "nameKz": "Өрнек Жүрегі",
+  "width": 720,
+  "height": 480,
+  "palette": ["#8b6914", "#4a3000", "#ff8800"],
+  "groundY": 240,
+  "spawnX": 80,
+  "spawnY": 240,
+  "objects": [
+    { "type": "fire", "x": 80, "y": 240, "id": "fire_zone3" },
+    { "type": "puzzle", "x": 220, "y": 240, "id": "ornament_a" },
+    { "type": "puzzle", "x": 320, "y": 240, "id": "ornament_b" },
+    { "type": "puzzle", "x": 420, "y": 240, "id": "ornament_c" },
+    { "type": "chest", "x": 520, "y": 240, "id": "chest_pattern", "data": { "itemId": "break_pattern" } },
+    { "type": "chest", "x": 580, "y": 240, "id": "chest_drum", "data": { "itemId": "shaman_drum" } },
+    { "type": "enemy", "x": 300, "y": 240, "data": { "type": "jeztyrnak" } },
+    { "type": "enemy", "x": 480, "y": 240, "data": { "type": "albasty" } },
+    { "type": "anchor", "x": 360, "y": 240 },
+    { "type": "gate", "x": 660, "y": 240, "id": "gate_zone4" }
+  ]
+}

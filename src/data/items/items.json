@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tumar",
+    "realName": "Тұмар",
+    "displayName": "Тұмар",
+    "description": "Защитный амулет. В нём живёт Голос.",
+    "realDescription": "Защитный амулет. В нём живёт Голос.",
+    "effect": "dialogue_voice"
+  },
+  {
+    "id": "truth_stone",
+    "realName": "Камень истины",
+    "displayName": "Камень истины",
+    "description": "Показывает истинные названия предметов.",
+    "realDescription": "Показывает истинные названия предметов.",
+    "effect": "reveal_truth"
+  },
+  {
+    "id": "break_pattern",
+    "realName": "Разрывной узор",
+    "displayName": "Разрывной узор",
+    "description": "Очищает один UI-элемент от заражения.",
+    "realDescription": "Очищает один UI-элемент от заражения.",
+    "effect": "clean_ui"
+  },
+  {
+    "id": "ancestor_bone",
+    "realName": "Кость предка",
+    "displayName": "Кость предка",
+    "description": "Даёт силу предков. +HP, защита от ловушки.",
+    "realDescription": "Даёт силу предков. +HP, защита от ловушки.",
+    "effect": "heal_shield"
+  },
+  {
+    "id": "shaman_drum",
+    "realName": "Шаманский бубен",
+    "displayName": "Шаманский бубен",
+    "description": "Открывает скрытые проходы.",
+    "realDescription": "Открывает скрытые проходы.",
+    "effect": "reveal_path"
+  },
+  {
+    "id": "false_tumar",
+    "realName": "Ложный тұмар",
+    "displayName": "Ложный тұмар",
+    "description": "Ничего не делает. Ловушка.",
+    "realDescription": "Ничего не делает. Ловушка.",
+    "effect": "none"
+  },
+  {
+    "id": "erlik_key",
+    "realName": "Эрлик-ключ",
+    "displayName": "Эрлик-ключ",
+    "description": "Открывает финальную камеру.",
+    "realDescription": "Открывает финальную камеру.",
+    "effect": "open_final"
+  }
+]

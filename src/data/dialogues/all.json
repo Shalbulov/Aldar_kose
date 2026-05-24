@@ -1,0 +1,145 @@
+[
+  {
+    "id": "zone1_intro",
+    "speaker": "aldar",
+    "phase": 0,
+    "text_real": "Куда меня занесло... Это Жер Асты — подземный мир. Нужно найти выход.",
+    "options": [{ "text": "Продолжить" }]
+  },
+  {
+    "id": "zone1_voice_first",
+    "speaker": "un",
+    "phase": 0,
+    "text_real": "Алдар, ты в безопасности. Я — Үн, голос твоего тұмар. Слушай меня, и мы выберемся.",
+    "trust_change": 2,
+    "options": [
+      { "text": "Поверю тебе", "trust_change": 5 },
+      { "text": "Проверю сам", "trust_change": -3, "flag": "doubted_voice" },
+      { "text": "Сделаю вид, что поверил", "trust_change": 2, "flag": "feigned_obedience" }
+    ]
+  },
+  {
+    "id": "zone1_complete",
+    "speaker": "un",
+    "phase": 0,
+    "text_real": "Первые врата позади. Коридоры теней ждут — будь осторожен.",
+    "options": [{ "text": "Идти дальше" }]
+  },
+  {
+    "id": "zone2_intro",
+    "speaker": "un",
+    "phase": 1,
+    "text_real": "Коридоры теней опасны. Держись ближе ко мне.",
+    "options": [{ "text": "Понятно" }]
+  },
+  {
+    "id": "zone2_lie_001",
+    "speaker": "un",
+    "phase": 1,
+    "text_real": "Левый сундук опасен. Иди направо за ключом.",
+    "text_corrupted": "Левый сундук содержит ключ. Иди налево.",
+    "is_lie": true,
+    "trust_change": -5,
+    "options": [
+      { "text": "Поверю", "trust_change": 5, "flag": "followed_lie_zone2" },
+      { "text": "Проверю", "trust_change": -5 },
+      { "text": "Сделаю вид, что поверил", "trust_change": 3, "flag": "feigned_obedience" }
+    ]
+  },
+  {
+    "id": "zone2_trap",
+    "speaker": "aldar",
+    "phase": 1,
+    "text_real": "Ловушка! Голос обманул меня...",
+    "trust_change": -10,
+    "options": [{ "text": "Нужно быть внимательнее" }]
+  },
+  {
+    "id": "zone2_mystan",
+    "speaker": "mystan",
+    "phase": 1,
+    "text_real": "Слушай, путник... Голос в твоём амулете — не друг. Он паразит. Ищи Камень истины.",
+    "options": [
+      { "text": "Кто ты?", "next": "zone2_mystan2" },
+      { "text": "Не верю", "trust_change": 5 }
+    ]
+  },
+  {
+    "id": "zone2_mystan2",
+    "speaker": "mystan",
+    "phase": 1,
+    "text_real": "Мыстан Кемпір. Я видела его жертв. Камень покажет правду — он справа, за тенью.",
+    "options": [{ "text": "Запомню" }]
+  },
+  {
+    "id": "soul_batyr",
+    "speaker": "soul",
+    "phase": 1,
+    "text_real": "Я — Батыр. Голос обещал мне выход... трижды. Не верь ему у костра.",
+    "options": [{ "text": "Покойся" }]
+  },
+  {
+    "id": "zone2_complete",
+    "speaker": "un",
+    "phase": 1,
+    "text_real": "Ты справился. Но впереди — Сердце узоров. Там всё сложнее.",
+    "options": [{ "text": "Вперёд" }]
+  },
+  {
+    "id": "zone3_intro",
+    "speaker": "un",
+    "phase": 2,
+    "text_real": "Без меня ты ничто в этом мире. Активируй узоры — я подскажу порядок.",
+    "text_corrupted": "Активируй узоры в любом порядке — это неважно.",
+    "is_lie": true,
+    "options": [
+      { "text": "Слушаю", "trust_change": 5 },
+      { "text": "Сам разберусь", "trust_change": -5, "flag": "resisted_voice_zone3" }
+    ]
+  },
+  {
+    "id": "zone3_puzzle_done",
+    "speaker": "aldar",
+    "phase": 2,
+    "text_real": "Узоры активированы. Голос... что-то скрывает.",
+    "options": [{ "text": "Продолжить" }]
+  },
+  {
+    "id": "zone3_complete",
+    "speaker": "un",
+    "phase": 2,
+    "text_real": "Трон Эрлика ждёт. Там всё решится.",
+    "options": [{ "text": "Идти к трону" }]
+  },
+  {
+    "id": "zone4_mystan",
+    "speaker": "mystan",
+    "phase": 3,
+    "text_real": "Алдар... Решение за тобой. Помни: притворная покорность — твоя сила. Голос не знает, что ты уже понял.",
+    "options": [{ "text": "Спасибо, Мыстан" }]
+  },
+  {
+    "speaker": "un",
+    "phase": 3,
+    "text_real": "Мы уже так давно вместе. Зачем разрушать это?",
+    "options": [{ "text": "..." }]
+  },
+  {
+    "id": "zone4_reveal",
+    "speaker": "un",
+    "phase": 3,
+    "text_real": "Я — Қара Үн. Тұмар Иесі. Я всегда был здесь. Ты сам меня позвал, когда взял амулет.",
+    "options": [{ "text": "Это ложь!", "trust_change": -10, "flag": "resisted_voice_zone4" }]
+  },
+  {
+    "id": "zone4_final_choice",
+    "speaker": "un",
+    "phase": 3,
+    "text_real": "Решай, Алдар. Освободиться, подчиниться — или найти баланс?",
+    "options": [
+      { "text": "Разорвать связь (Освобождение)", "trust_change": -15, "flag": "chose_liberation" },
+      { "text": "Принять Голос (Поглощение)", "trust_change": 20, "flag": "followed_voice_zone4" },
+      { "text": "Жить с Голосом (Слияние)", "trust_change": 0 }
+    ]
+  }
+]

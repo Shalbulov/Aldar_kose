@@ -1,0 +1,200 @@
+:root {
+  --corruption-hue-shift: 0deg;
+  --corruption-glitch-intensity: 0;
+  --text-flicker-speed: 0s;
+  --button-opacity: 1;
+  --overlay-opacity: 0;
+}
+
+#parasite-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#corruption-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--overlay-opacity);
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(74, 0, 0, 0.4) 100%);
+  z-index: 19;
+  transition: opacity 1s ease;
+}
+
+#corruption-overlay.phase-1 {
+  --overlay-opacity: 0.05;
+}
+
+#corruption-overlay.phase-2 {
+  --overlay-opacity: 0.15;
+  filter: hue-rotate(var(--corruption-hue-shift));
+}
+
+#corruption-overlay.phase-3 {
+  --overlay-opacity: 0.3;
+  filter: hue-rotate(var(--corruption-hue-shift));
+  animation: glitchOverlay calc(3s * (1 + var(--corruption-glitch-intensity))) infinite;
+}
+
+@keyframes glitchOverlay {
+  0%, 90%, 100% { transform: translate(0); }
+  91% { transform: translate(-3px, 1px); }
+  92% { transform: translate(3px, -1px); }
+  93% { transform: translate(-2px, 2px); }
+}
+
+.corruption-phase-1 {
+  --text-flicker-speed: 0.3s;
+  --corruption-hue-shift: 10deg;
+}
+
+.corruption-phase-2 {
+  --text-flicker-speed: 0.2s;
+  --corruption-hue-shift: 30deg;
+  --overlay-opacity: 0.15;
+}
+
+.corruption-phase-3 {
+  --text-flicker-speed: 0.1s;
+  --corruption-hue-shift: 60deg;
+  --corruption-glitch-intensity: 1;
+  --overlay-opacity: 0.3;
+}
+
+.text-flicker {
+  animation: textFlicker var(--text-flicker-speed) infinite alternate;
+}
+
+@keyframes textFlicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.95; }
+}
+
+.false-action-btn {
+  position: absolute;
+  background: rgba(201, 168, 76, 0.3);
+  border: 1px solid var(--color-gold);
+  color: var(--color-text);
+  padding: 8px 16px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 60;
+  transition: transform 0.15s ease, opacity 0.3s;
+  opacity: var(--button-opacity);
+}
+
+.false-action-btn.flee:hover {
+  transform: translate(var(--flee-x, 50px), var(--flee-y, -20px));
+}
+
+.false-action-btn.hidden-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#parasite-inventory {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 360px;
+}
+
+#parasite-journal {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 400px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+#parasite-dialogue {
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.parasite-voice-text {
+  font-style: italic;
+  color: #a8d8f0;
+  border-left: 3px solid #4a0080;
+  padding-left: 12px;
+}
+
+.ghost-item {
+  opacity: 0.5;
+  border-style: dashed !important;
+}
+
+.menu-corrupted .menu-btn:nth-child(2) {
+  content: 'Продолжить';
+}
+
+.flash-truth {
+  animation: flashTruth 0.15s ease;
+}
+
+@keyframes flashTruth {
+  0% { filter: brightness(2) saturate(0); }
+  100% { filter: none; }
+}
+
+.fake-death-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 0, 0, 0.9);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.fake-death-screen h1 {
+  font-family: var(--font-display);
+  color: #ff4444;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.fake-death-screen button {
+  padding: 12px 24px;
+  background: transparent;
+  border: 1px solid #ff4444;
+  color: #ff4444;
+  cursor: pointer;
+  font-family: var(--font-display);
+}
+
+.ornament-alive {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-gold);
+  opacity: 0.6;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: ornamentPulse 2s infinite;
+  z-index: 55;
+}
+
+@keyframes ornamentPulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.half-cleaned .menu-btn:last-child {
+  transform: translateX(3px);
+}
+
+.absorbed-menu .menu-btn:first-child::after {
+  content: ' ✦';
+}

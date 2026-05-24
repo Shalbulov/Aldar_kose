@@ -1,0 +1,23 @@
+{
+  "id": "zone2",
+  "name": "Коридоры теней",
+  "nameKz": "Көлеңке Дәліздері",
+  "width": 800,
+  "height": 480,
+  "palette": ["#0f2044", "#1a1030", "#a8d8f0"],
+  "groundY": 240,
+  "spawnX": 80,
+  "spawnY": 240,
+  "objects": [
+    { "type": "fire", "x": 80, "y": 240, "id": "fire_zone2" },
+    { "type": "chest", "x": 280, "y": 240, "id": "chest_trap", "data": { "itemId": "false_tumar" } },
+    { "type": "chest", "x": 520, "y": 240, "id": "chest_truth", "data": { "itemId": "truth_stone" } },
+    { "type": "enemy", "x": 350, "y": 240, "data": { "type": "albasty" } },
+    { "type": "enemy", "x": 450, "y": 240, "data": { "type": "albasty" } },
+    { "type": "npc", "x": 620, "y": 240, "id": "mystan_1", "data": { "type": "mystan" } },
+    { "type": "npc", "x": 380, "y": 240, "id": "soul_batyr", "data": { "type": "lost_soul" } },
+    { "type": "anchor", "x": 500, "y": 240 },
+    { "type": "trap", "x": 290, "y": 240, "width": 40, "height": 40 },
+    { "type": "gate", "x": 740, "y": 240, "id": "gate_zone3" }
+  ]
+}
